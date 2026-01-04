@@ -59,27 +59,8 @@
     <!-- Sidebar -->
     <div class="fixed inset-y-0 left-0 w-64 bg-white shadow-lg z-50">
         <!-- Logo -->
-        <div class="flex items-center space-x-3 px-6 py-5 border-b border-gray-200">
-            <div class="relative group">
-                <div id="logoContainer" class="w-10 h-10 bg-bd-green rounded-lg flex items-center justify-center cursor-pointer hover:opacity-80 transition-opacity" onclick="document.getElementById('logoUpload').click()">
-                    <img id="logoImage" src="" alt="Logo" class="w-10 h-10 rounded-lg object-cover hidden">
-                    <svg id="defaultLogo" class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-                    </svg>
-                </div>
-                <div class="absolute inset-0 bg-black bg-opacity-50 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center cursor-pointer" onclick="document.getElementById('logoUpload').click()">
-                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
-                    </svg>
-                </div>
-                <input type="file" id="logoUpload" accept="image/*" class="hidden" onchange="handleLogoUpload(event)">
-            </div>
-            <div>
-                <h1 class="text-lg font-bold text-gray-900">Alpha LMS</h1>
-                <p class="text-xs text-gray-500">Admin Panel</p>
-            </div>
+        <div class="flex items-center justify-center px-6 py-5 border-b border-gray-200">
+            <img src="{{ asset('Alphainno LMS.png') }}" alt="Alpha LMS" class="h-12 w-auto object-contain">
         </div>
 
         <!-- Navigation -->
@@ -951,42 +932,6 @@
             }
         });
 
-        function handleLogoUpload(event) {
-            const file = event.target.files[0];
-            if (file) {
-                // Validate file type
-                if (!file.type.startsWith('image/')) {
-                    alert('Please select a valid image file');
-                    return;
-                }
-
-                // Validate file size (max 2MB)
-                if (file.size > 2 * 1024 * 1024) {
-                    alert('File size must be less than 2MB');
-                    return;
-                }
-
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    const logoImage = document.getElementById('logoImage');
-                    const defaultLogo = document.getElementById('defaultLogo');
-                    const logoContainer = document.getElementById('logoContainer');
-                    
-                    // Set the image source
-                    logoImage.src = e.target.result;
-                    logoImage.classList.remove('hidden');
-                    defaultLogo.classList.add('hidden');
-                    
-                    // Store in localStorage
-                    localStorage.setItem('dashboardLogo', e.target.result);
-                    
-                    // Optional: Show success message
-                    showNotification('Logo updated successfully!');
-                };
-                reader.readAsDataURL(file);
-            }
-        }
-
         function showNotification(message) {
             const notification = document.createElement('div');
             notification.className = 'fixed top-4 right-4 bg-bd-green text-white px-6 py-3 rounded-lg shadow-lg z-50 transition-opacity';
@@ -1036,16 +981,6 @@
 
         // Load saved data on page load
         window.addEventListener('DOMContentLoaded', function() {
-            const savedLogo = localStorage.getItem('dashboardLogo');
-            if (savedLogo) {
-                const logoImage = document.getElementById('logoImage');
-                const defaultLogo = document.getElementById('defaultLogo');
-                
-                logoImage.src = savedLogo;
-                logoImage.classList.remove('hidden');
-                defaultLogo.classList.add('hidden');
-            }
-
             // Load saved user avatar
             const savedAvatar = localStorage.getItem('userAvatar');
             if (savedAvatar) {
