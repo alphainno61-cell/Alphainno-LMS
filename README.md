@@ -57,3 +57,7 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+1. Create roles managment for Super Admin, Admin, Teacher, Student and seed data for roles.
+2. Currently please study this project and please make the admin panel dashboard sidebar scrollable and keep the admin panel scrollbar using localstorage and get them from localstorage and set them to the admin panel scrollbar.
+3. And please create admin panel pages!!!

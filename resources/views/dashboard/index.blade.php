@@ -392,29 +392,17 @@
                 </button>
                 
                 <div id="commSubmenu" class="submenu pl-4 space-y-1">
-                    <a href="#" class="flex items-center space-x-3 px-4 py-2 text-sm text-gray-600 hover:bg-gray-100 rounded-lg">
+                    <a href="#" onclick="openSendNoticePanel(); return false;" class="flex items-center space-x-3 px-4 py-2 text-sm text-gray-600 hover:bg-gray-100 rounded-lg">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
                         </svg>
-                        <span>SMS API Integration</span>
+                        <span>Send Notice</span>
                     </a>
                     <a href="#" class="flex items-center space-x-3 px-4 py-2 text-sm text-gray-600 hover:bg-gray-100 rounded-lg">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                         </svg>
-                        <span>Email Notification</span>
-                    </a>
-                    <a href="#" class="flex items-center space-x-3 px-4 py-2 text-sm text-gray-600 hover:bg-gray-100 rounded-lg">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
-                        </svg>
-                        <span>Telegram/FB Groups</span>
-                    </a>
-                    <a href="#" class="flex items-center space-x-3 px-4 py-2 text-sm text-gray-600 hover:bg-gray-100 rounded-lg">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" />
-                        </svg>
-                        <span>In-app Announcements</span>
+                        <span>Send Result</span>
                     </a>
                 </div>
             </div>
@@ -551,6 +539,202 @@
             </div>
         </div>
 
+        <!-- Send Notice Section -->
+        <div id="sendNoticeSection" class="hidden mb-8">
+            <div class="bg-white rounded-xl shadow-md p-6">
+                <div class="flex items-center justify-between mb-6">
+                    <h3 class="text-2xl font-bold text-gray-900">Send Notice</h3>
+                    <button onclick="closeSendNoticeSection()" class="text-gray-400 hover:text-gray-600 transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+
+                <form id="sendNoticeForm" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Notice Title -->
+                        <div>
+                            <label for="noticeTitle" class="block text-sm font-semibold text-gray-700 mb-2">
+                                Notice Title <span class="text-red-500">*</span>
+                            </label>
+                            <input 
+                                type="text" 
+                                id="noticeTitle" 
+                                name="noticeTitle"
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition"
+                                placeholder="Enter notice title"
+                                required
+                            >
+                        </div>
+
+                        <!-- Priority Level -->
+                        <div>
+                            <label for="noticePriority" class="block text-sm font-semibold text-gray-700 mb-2">
+                                Priority Level
+                            </label>
+                            <select 
+                                id="noticePriority" 
+                                name="priority"
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition"
+                            >
+                                <option value="normal">Normal</option>
+                                <option value="important">Important</option>
+                                <option value="urgent">Urgent</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Notice Message -->
+                    <div>
+                        <label for="noticeMessage" class="block text-sm font-semibold text-gray-700 mb-2">
+                            Notice Message <span class="text-red-500">*</span>
+                        </label>
+                        <textarea 
+                            id="noticeMessage" 
+                            name="noticeMessage"
+                            rows="5"
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition resize-none"
+                            placeholder="Enter your notice message here..."
+                            required
+                        ></textarea>
+                    </div>
+
+                    <!-- Send To -->
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">
+                            Send To <span class="text-red-500">*</span>
+                        </label>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                            <label class="flex items-center space-x-3 p-3 border border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50 transition">
+                                <input type="radio" name="sendTo" value="all" class="w-4 h-4 text-bd-green focus:ring-emerald-500" checked>
+                                <span class="text-gray-700">All Students</span>
+                            </label>
+                            <label class="flex items-center space-x-3 p-3 border border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50 transition">
+                                <input type="radio" name="sendTo" value="batch" class="w-4 h-4 text-bd-green focus:ring-emerald-500">
+                                <span class="text-gray-700">Specific Batch</span>
+                            </label>
+                            <label class="flex items-center space-x-3 p-3 border border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50 transition">
+                                <input type="radio" name="sendTo" value="individual" class="w-4 h-4 text-bd-green focus:ring-emerald-500">
+                                <span class="text-gray-700">Individual Students</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Batch Selection (Hidden by default) -->
+                    <div id="batchSelection" class="hidden">
+                        <label for="noticeBatch" class="block text-sm font-semibold text-gray-700 mb-2">
+                            Select Batch
+                        </label>
+                        <select 
+                            id="noticeBatch" 
+                            name="batch"
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition"
+                        >
+                            <option value="">Choose a batch...</option>
+                            <option value="batch1">Batch 2024-A</option>
+                            <option value="batch2">Batch 2024-B</option>
+                            <option value="batch3">Batch 2025-A</option>
+                        </select>
+                    </div>
+
+                    <!-- Student Selection (Hidden by default) -->
+                    <div id="studentSelection" class="hidden">
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">
+                            Select Students
+                        </label>
+                        
+                        <!-- Search by Student ID -->
+                        <div class="mb-3">
+                            <div class="relative">
+                                <input 
+                                    type="text" 
+                                    id="studentSearchInput"
+                                    class="w-full px-4 py-3 pl-10 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition"
+                                    placeholder="Search by Student ID or Name..."
+                                    oninput="filterStudents()"
+                                >
+                                <svg class="w-5 h-5 text-gray-400 absolute left-3 top-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- Student List -->
+                        <div id="studentList" class="border border-gray-300 rounded-lg p-4 max-h-64 overflow-y-auto space-y-2">
+                            <label class="flex items-center justify-between cursor-pointer hover:bg-gray-50 p-2 rounded student-item" data-id="STD001" data-name="Rahul Ahmed">
+                                <div class="flex items-center space-x-3">
+                                    <input type="checkbox" name="students[]" value="student1" class="w-4 h-4 text-bd-green focus:ring-emerald-500 rounded">
+                                    <div>
+                                        <p class="text-gray-900 font-medium">Rahul Ahmed</p>
+                                        <p class="text-sm text-gray-500">ID: STD001</p>
+                                    </div>
+                                </div>
+                            </label>
+                            <label class="flex items-center justify-between cursor-pointer hover:bg-gray-50 p-2 rounded student-item" data-id="STD002" data-name="Priya Sharma">
+                                <div class="flex items-center space-x-3">
+                                    <input type="checkbox" name="students[]" value="student2" class="w-4 h-4 text-bd-green focus:ring-emerald-500 rounded">
+                                    <div>
+                                        <p class="text-gray-900 font-medium">Priya Sharma</p>
+                                        <p class="text-sm text-gray-500">ID: STD002</p>
+                                    </div>
+                                </div>
+                            </label>
+                            <label class="flex items-center justify-between cursor-pointer hover:bg-gray-50 p-2 rounded student-item" data-id="STD003" data-name="Arjun Patel">
+                                <div class="flex items-center space-x-3">
+                                    <input type="checkbox" name="students[]" value="student3" class="w-4 h-4 text-bd-green focus:ring-emerald-500 rounded">
+                                    <div>
+                                        <p class="text-gray-900 font-medium">Arjun Patel</p>
+                                        <p class="text-sm text-gray-500">ID: STD003</p>
+                                    </div>
+                                </div>
+                            </label>
+                            <label class="flex items-center justify-between cursor-pointer hover:bg-gray-50 p-2 rounded student-item" data-id="STD004" data-name="Mehedi Hasan">
+                                <div class="flex items-center space-x-3">
+                                    <input type="checkbox" name="students[]" value="student4" class="w-4 h-4 text-bd-green focus:ring-emerald-500 rounded">
+                                    <div>
+                                        <p class="text-gray-900 font-medium">Mehedi Hasan</p>
+                                        <p class="text-sm text-gray-500">ID: STD004</p>
+                                    </div>
+                                </div>
+                            </label>
+                            <label class="flex items-center justify-between cursor-pointer hover:bg-gray-50 p-2 rounded student-item" data-id="STD005" data-name="Sadia Rahman">
+                                <div class="flex items-center space-x-3">
+                                    <input type="checkbox" name="students[]" value="student5" class="w-4 h-4 text-bd-green focus:ring-emerald-500 rounded">
+                                    <div>
+                                        <p class="text-gray-900 font-medium">Sadia Rahman</p>
+                                        <p class="text-sm text-gray-500">ID: STD005</p>
+                                    </div>
+                                </div>
+                            </label>
+                        </div>
+
+                        <!-- Selected Count -->
+                        <div class="mt-2 text-sm text-gray-600">
+                            <span id="selectedCount">0</span> student(s) selected
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="flex items-center justify-end space-x-3 pt-4">
+                        <button 
+                            type="button" 
+                            onclick="closeSendNoticeSection()" 
+                            class="px-6 py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors font-medium"
+                        >
+                            Cancel
+                        </button>
+                        <button 
+                            type="submit" 
+                            class="px-6 py-3 bg-bd-green text-white rounded-lg hover:bg-bd-green-dark transition-colors font-medium"
+                        >
+                            Send Notice
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
         <!-- Edit Profile Modal -->
         <div id="editProfileModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
             <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl">
@@ -626,6 +810,8 @@
             </div>
         </div>
 
+        <!-- Dashboard Content -->
+        <div id="dashboardContent">
         <!-- Stats Grid -->
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
             <!-- Total Students -->
@@ -798,6 +984,8 @@
                 </div>
             </div>
         </div>
+        </div>
+        <!-- End Dashboard Content -->
     </div>
 
     <script>
@@ -997,6 +1185,105 @@
             if (savedName) {
                 updateUserName(savedName);
             }
+        });
+
+        // Send Notice Section Functions
+        function openSendNoticePanel() {
+            const section = document.getElementById('sendNoticeSection');
+            const dashboardContent = document.getElementById('dashboardContent');
+            
+            section.classList.remove('hidden');
+            dashboardContent.classList.add('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function closeSendNoticeSection() {
+            const section = document.getElementById('sendNoticeSection');
+            const dashboardContent = document.getElementById('dashboardContent');
+            
+            section.classList.add('hidden');
+            dashboardContent.classList.remove('hidden');
+            document.getElementById('sendNoticeForm').reset();
+            document.getElementById('studentSearchInput').value = '';
+            filterStudents();
+            updateSelectedCount();
+            // Hide conditional fields
+            document.getElementById('batchSelection').classList.add('hidden');
+            document.getElementById('studentSelection').classList.add('hidden');
+        }
+
+        // Filter students by ID or Name
+        function filterStudents() {
+            const searchInput = document.getElementById('studentSearchInput');
+            const searchTerm = searchInput.value.toLowerCase();
+            const studentItems = document.querySelectorAll('.student-item');
+            
+            studentItems.forEach(item => {
+                const studentId = item.getAttribute('data-id').toLowerCase();
+                const studentName = item.getAttribute('data-name').toLowerCase();
+                
+                if (studentId.includes(searchTerm) || studentName.includes(searchTerm)) {
+                    item.style.display = 'flex';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // Update selected students count
+        function updateSelectedCount() {
+            const checkboxes = document.querySelectorAll('input[name="students[]"]:checked');
+            const countElement = document.getElementById('selectedCount');
+            if (countElement) {
+                countElement.textContent = checkboxes.length;
+            }
+        }
+
+        // Handle Send To radio buttons
+        document.addEventListener('DOMContentLoaded', function() {
+            const sendToRadios = document.querySelectorAll('input[name="sendTo"]');
+            const batchSelection = document.getElementById('batchSelection');
+            const studentSelection = document.getElementById('studentSelection');
+
+            sendToRadios.forEach(radio => {
+                radio.addEventListener('change', function() {
+                    batchSelection.classList.add('hidden');
+                    studentSelection.classList.add('hidden');
+
+                    if (this.value === 'batch') {
+                        batchSelection.classList.remove('hidden');
+                    } else if (this.value === 'individual') {
+                        studentSelection.classList.remove('hidden');
+                    }
+                });
+            });
+
+            // Add event listeners to student checkboxes
+            const studentCheckboxes = document.querySelectorAll('input[name="students[]"]');
+            studentCheckboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', updateSelectedCount);
+            });
+
+            // Handle form submission
+            const sendNoticeForm = document.getElementById('sendNoticeForm');
+            sendNoticeForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const formData = new FormData(this);
+                const noticeData = {
+                    title: formData.get('noticeTitle'),
+                    message: formData.get('noticeMessage'),
+                    sendTo: formData.get('sendTo'),
+                    priority: formData.get('priority')
+                };
+
+                // Here you would send the data to your backend
+                console.log('Notice Data:', noticeData);
+                
+                showNotification('Notice sent successfully!');
+                closeSendNoticeSection();
+                this.reset();
+            });
         });
     </script>
 
